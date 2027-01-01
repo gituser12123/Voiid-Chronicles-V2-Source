@@ -3,17 +3,12 @@ package shaders;
 import flixel.system.FlxAssets.FlxShader;
 import shaders.Shaders.ShaderEffect;
 
-/**
- * Compatibility layer for Cancelled V3 shaders missing from Voiid Chronicles V2 source.
- * Allows all V3 Lua modcharts to load without "shader brokey ... doesnt exist lol" alerts.
- * You can paste the extracted GLSL fragment bodies from extracted_glsl/ into each class.
- */
 class BarsEffect extends ShaderEffect
 {
 	public var shader(default, null):PassthroughShader = new PassthroughShader();
 	public var effect(default, set):Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 	function set_effect(v:Float):Float { effect = v; return v; }
 }
 
@@ -23,7 +18,7 @@ class BloomVerticalEffect extends ShaderEffect
 	public var effect(default, set):Float = 0;
 	public var strength(default, set):Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 	function set_effect(v:Float):Float { effect = v; return v; }
 	function set_strength(v:Float):Float { strength = v; return v; }
 }
@@ -33,7 +28,7 @@ class EchoEffect extends ShaderEffect
 	public var shader(default, null):PassthroughShader = new PassthroughShader();
 	public var strength(default, set):Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 	function set_strength(v:Float):Float { strength = v; return v; }
 }
 
@@ -42,7 +37,7 @@ class GlitchEffect extends ShaderEffect
 	public var shader(default, null):PassthroughShader = new PassthroughShader();
 	public var strength(default, set):Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 	function set_strength(v:Float):Float { strength = v; return v; }
 }
 
@@ -68,7 +63,7 @@ class KrakatoaRaymarchEffect extends ShaderEffect
 	public var sphereAngleY:Float = 0;
 	public var sphereAngleZ:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class MirrorRepeatWarpEffect extends ShaderEffect
@@ -80,7 +75,7 @@ class MirrorRepeatWarpEffect extends ShaderEffect
 	public var y:Float = 0;
 	public var warp:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class MirrorRepeatWarpBackBlendEffect extends ShaderEffect
@@ -89,7 +84,7 @@ class MirrorRepeatWarpBackBlendEffect extends ShaderEffect
 	public var zoom:Float = 1;
 	public var blend:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class PopoEffect extends ShaderEffect
@@ -98,7 +93,7 @@ class PopoEffect extends ShaderEffect
 	public var speed:Float = 0;
 	public var strength:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class RTXEffect extends ShaderEffect
@@ -109,7 +104,7 @@ class RTXEffect extends ShaderEffect
 	public var CFblue:Float = 0;
 	public var CFfade:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class RaymarchDepthEffect extends ShaderEffect
@@ -121,7 +116,7 @@ class RaymarchDepthEffect extends ShaderEffect
 	public var boxAngleX0:Float = 0;
 	public var boxAngleY0:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class SpeedEffect extends ShaderEffect
@@ -129,7 +124,7 @@ class SpeedEffect extends ShaderEffect
 	public var shader(default, null):PassthroughShader = new PassthroughShader();
 	public var effect(default, set):Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 	function set_effect(v:Float):Float { effect = v; return v; }
 }
 
@@ -138,7 +133,7 @@ class TrailEffect extends ShaderEffect
 	public var shader(default, null):PassthroughShader = new PassthroughShader();
 	public var effect(default, set):Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 	function set_effect(v:Float):Float { effect = v; return v; }
 }
 
@@ -148,7 +143,7 @@ class VHSEffect extends ShaderEffect
 	public var effect:Float = 0;
 	public var chromaStrength:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class WiggleEffect extends ShaderEffect
@@ -159,7 +154,7 @@ class WiggleEffect extends ShaderEffect
 	public var waveFrequency:Float = 0;
 	public var waveAmplitude:Float = 0;
 
-	public function new() { super(); }
+	public function new() {}
 }
 
 class PassthroughShader extends FlxShader
