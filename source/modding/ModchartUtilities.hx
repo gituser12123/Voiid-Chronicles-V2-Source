@@ -27,6 +27,7 @@ import openfl.geom.Matrix;
 import openfl.geom.Rectangle;
 import game.Character;
 import flixel.util.FlxColor;
+import shaders.V3CompatShaders;
 #if linc_luajit
 import llua.Convert;
 import llua.Lua;
