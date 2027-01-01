@@ -32,9 +32,9 @@ jobs:
       - name: Install haxelib libraries
         run: |
           haxelib setup ~/haxelib
-          haxelib install flixel 4.11.0
-          haxelib install flixel-addons 2.11.0
-          haxelib install flixel-ui 2.4.0
+          haxelib install flixel 5.3.1
+          haxelib install flixel-addons 3.1.1
+          haxelib install flixel-ui 2.5.0
           haxelib install lime 8.0.0
           haxelib install openfl 9.2.0
           haxelib install hscript 2.5.0
