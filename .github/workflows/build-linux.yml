@@ -1,0 +1,55 @@
+name: Build Linux (Voiid Chronicles)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential git curl unzip zip \
+            libluajit-5.1-dev luajit \
+            libgl1-mesa-dev libglu1-mesa-dev libopenal-dev \
+            libx11-dev libxext-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxi-dev libasound2-dev libpulse-dev \
+            libudev-dev libdbus-1-dev libgles2-mesa-dev
+
+      - name: Setup Haxe 4.2.5
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.2.5
+
+      - name: Install haxelib libraries
+        run: |
+          haxelib setup ~/haxelib
+          haxelib install flixel 4.11.0
+          haxelib install flixel-addons 2.11.0
+          haxelib install flixel-ui 2.4.0
+          haxelib install lime 8.0.0
+          haxelib install openfl 9.2.0
+          haxelib install hscript 2.5.0
+          haxelib install polymod 1.5.2
+          haxelib install away3d
+          haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc
+          haxelib git linc_luajit https://github.com/AndreiRudenko/linc_luajit
+          haxelib run lime setup -y
+
+      - name: Build Linux release
+        run: |
+          haxelib run lime build linux -release
+
+      - name: Upload Linux build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Voiid-Chronicles-Linux
+          path: export/release/linux/bin/
